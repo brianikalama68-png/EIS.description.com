@@ -1,34 +1,28 @@
-// Welcome message
-window.onload = function () {
+// Smooth welcome message
+window.addEventListener("load", function () {
     console.log("Welcome to Eliud International School!");
-};
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', function(e) {
-        e.preventDefault();
-
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
 });
 
-// Fade in sections when scrolling
+// Fade in sections while scrolling
 const sections = document.querySelectorAll("section");
 
-const observer = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-        if(entry.isIntersecting){
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
+const reveal = () => {
+    sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if (top < screenHeight - 100) {
+            section.style.opacity = "1";
+            section.style.transform = "translateY(0)";
         }
     });
-});
+};
 
-sections.forEach(section=>{
+sections.forEach(section => {
     section.style.opacity = "0";
     section.style.transform = "translateY(40px)";
     section.style.transition = "all 0.8s ease";
-    observer.observe(section);
 });
+
+window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);
